@@ -49,3 +49,36 @@ test("returns 401 when graphql request is missing bearer authorization header", 
     globalThis.fetch = originalFetch
   }
 })
+
+test("forwards browser subscription ownership proof on authenticated HTTP graphql requests", async () => {
+  const request = new Request("https://proxy.example.com/graphql", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer test-token",
+      "Content-Type": "application/json",
+      "X-Suncoast-Browser-Subscription-Proof": "test-browser-subscription-proof",
+    },
+    body: JSON.stringify({
+      query: "query { __typename }",
+    }),
+  })
+
+  let upstreamRequest
+  const originalFetch = globalThis.fetch
+  globalThis.fetch = async (requestArg) => {
+    upstreamRequest = requestArg
+    return Response.json({ data: { __typename: "query_root" } })
+  }
+
+  try {
+    const response = await worker.fetch(request, createEnv(), createCtx())
+    assert.equal(response.status, 200)
+    assert.ok(upstreamRequest instanceof Request)
+    assert.equal(
+      upstreamRequest.headers.get("X-Suncoast-Browser-Subscription-Proof"),
+      "test-browser-subscription-proof"
+    )
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})

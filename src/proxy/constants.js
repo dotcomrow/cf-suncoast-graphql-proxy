@@ -21,6 +21,7 @@ export const FORWARDED_HEADERS = [
   "X-Request-Id",
   "X-Correlation-Id",
   "X-Cloud-Trace-Context",
+  "X-Suncoast-Browser-Subscription-Proof",
 ];
 
 export const FORWARDED_WEBSOCKET_HEADERS = [
@@ -30,5 +31,4 @@ export const FORWARDED_WEBSOCKET_HEADERS = [
   "Sec-WebSocket-Version",
   "Sec-WebSocket-Protocol",
   "Sec-WebSocket-Extensions",
-  "X-Suncoast-Browser-Subscription-Proof",
 ];
