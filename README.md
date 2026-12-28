@@ -59,3 +59,9 @@ Cloudflare Worker that acts as a strict pull-through proxy to an upstream GraphQ
 
 - `GET /healthz` returns proxy health and version.
 - `GET /upstream-probe` performs a direct probe to `UPSTREAM_GRAPHQL_URL` and returns reachability/latency/status diagnostics.
+
+## License
+
+Original work in this repository is licensed under the
+[GNU Affero General Public License, version 3 only](LICENSE) (`AGPL-3.0-only`).
+Third-party materials and files with separate license notices retain their own terms.
